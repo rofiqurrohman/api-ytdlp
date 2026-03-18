@@ -12,6 +12,7 @@ import { apiKeyAuth, requestLogger, errorHandler } from './middleware.js';
 import presetsRouter from './routes/presets.js';
 import downloadsRouter from './routes/downloads.js';
 import infoRouter from './routes/info.js';
+import filesRouter from './routes/files.js';
 
 const app = new Hono();
 
@@ -46,6 +47,14 @@ app.get('/', (c) =>
         delete: 'DELETE /api/downloads/:jobId',
         cleanupNow: 'POST /api/downloads/cleanup',
       },
+      files: {
+        list: 'GET /api/files',
+        listByJob: 'GET /api/files/job/:jobId',
+        download: 'GET /api/files/job/:jobId/:fileIndex',
+        downloadByPath: 'GET /api/files/serve?path=<absPath>',
+        deleteFile: 'DELETE /api/files/job/:jobId/:fileIndex',
+        stats: 'GET /api/files/stats',
+      },
     },
   }),
 );
@@ -54,6 +63,7 @@ app.get('/', (c) =>
 app.route('/api/presets', presetsRouter);
 app.route('/api/downloads', downloadsRouter);
 app.route('/api/info', infoRouter);
+app.route('/api/files', filesRouter);
 
 // ── Boot ──────────────────────────────────────────────────────────────────────
 await loadPresets();

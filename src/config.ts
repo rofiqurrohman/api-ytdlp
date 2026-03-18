@@ -1,4 +1,5 @@
 // src/config.ts
+import 'dotenv/config';
 
 export interface AppConfig {
   port: number;

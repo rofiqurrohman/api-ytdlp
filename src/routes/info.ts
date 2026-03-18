@@ -2,6 +2,7 @@
 import { Hono } from 'hono';
 import { spawn } from 'child_process';
 import { config } from '../config.js';
+import { runCleanup } from '../cleanup.js';
 
 const router = new Hono();
 
@@ -51,6 +52,10 @@ router.get('/', async (c) => {
       resolve(c.json({ success: false, error: err.message }, 500));
     });
   });
+});
+
+router.get('/test', (c) => {
+  return c.json({ success: true, message: 'Info route is working!' });
 });
 
 export default router;
